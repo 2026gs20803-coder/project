@@ -1,74 +1,60 @@
 import streamlit as st
 from database import (create_table, 
-                      add_book, 
-                      get_all_books, 
-                      update_rating, 
-                      toggle_finished, 
-                      delete_book,
-                      search_books)
+                      add_university, 
+                      get_all_uns, 
+                      update_rating,  
+                      delete_university,
+                      search_uns)
 
-from api import search_external_books
+from api import search_external_uns
 
 create_table()
 
-def print_books(rows):
+def print_uns(rows):
   if len(rows) == 0:
-    st.info('등록된 책이 없습니다.')
+    st.info('등록된 대학교가 없습니다.')
     return
 
-  st.write(f'총 {len(rows)}권')
+  st.write(f'총 {len(rows)} 곳')
   st.write('---')
 #   st.dataframe(rows)
 
   for row in rows:
-    book_id = row[0]
-    title = row[1]
-    author = row[2]
+    id = row[0]
+    region = row[1]
+    un = row[2]
     rating = row[3]
-    finished = row[4]
-
-    if finished == 1 : status = '완료'
-    else: status = '읽는 중'
-
+    address = row[4]
+    Ft = row[5]
+    
     if rating == 0: rating_text = '평점 없음'
     else: rating_text = f"{rating}점"
 
-    st.write(f'{book_id}. [{status}] {title} / {author} / {rating_text}')
+    st.write(f'{id}./{un} / {address}/ {region} / {Ft} / {rating_text}')
 
-    col1, col2, col3, col4 = st.columns([2, 1, 2, 1])
-
-    with col1: # 독서 상태 변경
-       toggle_label = '읽는 중으로 변경' if finished==1 else '완독 처리'
-       if st.button(toggle_label, key=f'toggle_{book_id}'):
-          toggle_finished(book_id)
-          st.toast(f"'{title}' 상태가 변경되었습니다.")
-          st.rerun()  
+    col1, col2 = st.columns([1, 1])
 
 
-    with col2: # 평점
+    with col1: # 평점
        current_rate = rating if 1<=rating<=5 else 1
        new_rating = st.selectbox('평점', options=[1,2,3,4,5],
                                  index=current_rate-1,
-                                 key=f'rate_sel_{book_id}',
+                                 key=f'rate_sel_{id}',
                                  label_visibility='collapsed')
-    with col3: # 평점 수정 버튼
-       if st.button('평점 저장', key=f'rate_btn_{book_id}'):
-          update_rating(book_id, new_rating)
-          st.toast(f"'{title}'의 평점이 수정되었습니다.")
-          st.rerun()
-    with col4: # 삭제 버튼
-       if st.button('삭제', key=f"del_{book_id}"):
-          delete_book(book_id)
-          st.toast(f"'{title}' 도서가 삭제되었습니다.")
+
+    with col2: # 삭제 버튼
+       if st.button('삭제', key=f"del_{id}"):
+          delete_university(id)
+          st.toast(f"'{un}' 목록에서 제거되었습니다.")
           st.rerun()
 
 def print_search_results(results):
     if len(results)==0:
         st.warning('검색 결과가 없습니다.')
         return
-    st.subheader('\n-------외부 도서 검색 결과------')
-    for index, book in enumerate(results, start=1):
-        st.success(f"{index}. " f"{book['title']} / " f"{book['author']}")
+    st.subheader('\n-------대학교 검색 결과------')
+    for index, university in enumerate(results, start=1):
+        st.success(f"{index}. " f"{university['region']} / " f"{university['un']}")
       #   col_info, col_save = st.columns([4, 1])
       #   with col_info:
       #      st.markdown(f"{index}. " f"{book['title']} / " f"{book['author']}")
@@ -85,59 +71,105 @@ def print_search_results(results):
         
 
 
-st.set_page_config(page_title='독서 기록 관리 시스템', page_icon='📚')
+st.set_page_config(page_title='대학교 기록 관리 시스템', page_icon='📚')
 
-st.sidebar.title('독서 기록 관리')
-st.sidebar.write('나만의 독서 기록을 관리해보세요.')
+st.sidebar.title('대학교 기록 관리')
+st.sidebar.write('나만의 대학교 기록을 관리해보세요.')
 
 menu = st.sidebar.radio("메뉴 선택", 
-                ['내 서재 (목록/관리)', '직접 도서 등록', '외부 도서 검색 및 등록'])
+                ['내 대학교 (목록/관리)', '내 대학교 평점 입력', '직접 대학교 검색 및 저장', '외부 대학교 검색 및 등록'])
 
-if menu == '내 서재 (목록/관리)':
-    st.header('📖 내 서재')
-    st.write('저장된 도서를 조회하고 독서 상태, 평점 수정 및 삭제를 관리할 수 있습니다. ')
+if menu == '내 대학교 (목록/관리)':
+    st.header('📖🏫 내 대학교')
+    st.write('저장된 대학교를 조회하고 대학교 평점 수정 및 삭제를 관리할 수 있습니다. ')
 
-    keyword = st.text_input('내 서재 검색(책 제목)', placeholder='검색어 입력')
+    keyword = st.text_input('내 대학교 검색(대학교 이름)', placeholder='검색어 입력')
 
     if keyword.strip():
-        rows = search_books(keyword.strip())
+        rows = search_uns(keyword.strip())
     else:
-        rows = get_all_books()
-    print_books(rows)
+        rows = get_all_uns()
+    print_uns(rows, )
 
-elif menu== '직접 도서 등록':
+
+elif menu == '내 대학교 평점 입력':
+    st.header('✨ 내 대학교 평점 입력')
+    st.write('평점을 입력하거나 수정할 수 있습니다.')
+
+    rows = get_all_uns()
+
+    if len(rows) == 0:
+        st.info('등록된 대학교가 없습니다.')
+
+    for row in rows:
+        id = row[0]
+        region = row[1]
+        un = row[2]
+        rating = row[3]
+
+        if rating == 0:
+            rating_text = '평점 없음'
+        else:
+            rating_text = f"{rating}점"
+
+        st.write(f'{id}. / {un} / {region} / {rating_text}')
+
+        col1, col2 = st.columns([1, 2])
+
+        with col1:
+            current_rate = rating if 1 <= rating <= 5 else 1
+
+            new_rating = st.selectbox(
+                '평점',
+                options=[1, 2, 3, 4, 5],
+                index=current_rate - 1,
+                key=f'rate_sel_{id}',
+                label_visibility='collapsed'
+            )
+
+        with col2:
+            if st.button('평점 저장', key=f'rate_btn_{id}'):
+                update_rating(id, new_rating)
+                st.toast(f"'{un}'의 평점이 수정되었습니다.")
+                st.rerun()
+
+
+elif menu== '직접 대학교 검색 및 저장':
     st.header('➕ 직접 도서 등록')
-    st.write('소장하고 있거나 읽은 책의 정보를 직접 등록하세요. ')
+    st.write('대학교의 정보를 직접 등록하세요. ')
 
-    with st.form('add_book_form', clear_on_submit=True):
-       title = st.text_input('책 제목 *', placeholder='도서명을 입력하세요.')
-       author = st.text_input('저자 *', placeholder='저자명을 입력하세요.')
-       submitted = st.form_submit_button('내 서재에 등록', use_container_width=True)
+    with st.form('add_university_form', clear_on_submit=True):
+       region = st.text_input('지역명 *', placeholder='지역명을 입력하세요.')
+       un = st.text_input('대학교 *', placeholder='대학교명을 입력하세요.')
+       address = st.text_input('주소 *', placeholder='주소를 입력하세요.')
+       Ft = st.text_input('설립 유형 *', placeholder='설립 유형을 입력하세요.')
+       submitted = st.form_submit_button('내 대학교 목록에 등록', use_container_width=True)
 
        if submitted:
-          if not title.strip() or not author.strip():
-             st.warning('책 제목과 저자를 모두 입력해주세요.')
+          if not region.strip() or not un.strip() or not address.strip() or not Ft.strip():
+             st.warning('지역과 대학교, 설립 유형, 주소를 모두 입력해주세요.')
+          
           else:
-             add_book(title.strip(), author.strip())
-             st.success('내 서재에 등록되었습니다!')
+             add_university(region.strip(), un.strip(), 0, address.strip(), Ft.strip())
+             st.success('내 대학교 목록에 등록되었습니다!')
 
-elif menu== '외부 도서 검색 및 등록':
-    st.header('🔎 외부 도서 검색 및 등록')
-    st.write('외부 도서 API를 통해 책 정보를 검색하고 서재에 저장할 수 있습니다. ')
+elif menu== '외부 대학교 검색 및 등록':
+    st.header('🔎 외부 대학교 검색 및 등록')
+    st.write('외부 대학교 API를 통해 대학교 정보를 검색하고 서재에 저장할 수 있습니다. ')
 
     search_col, btn_col = st.columns([4, 1])
     with search_col:
-       keyword = st.text_input("검색할 책 제목", placeholder="예: 어린왕자", 
+       keyword = st.text_input("검색할 대학교 이름", placeholder="예: 서울 대학교", 
                                label_visibility="collapsed")
     with btn_col:
-       search_clicked = st.button('도서 검색', use_container_width=True)
+       search_clicked = st.button('대학교 검색', use_container_width=True)
 
     if search_clicked:
        if not keyword.strip():
           st.warning("검색어를 입력해주세요.")
        else:
           try:
-            results = search_external_books(keyword.strip())
+            results = search_external_uns(keyword.strip())
             st.session_state["search_results"] = results
           except Exception as e:
             st.error(f"검색 중 오류가 발생했습니다. {e}")
