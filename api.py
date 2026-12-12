@@ -1,54 +1,62 @@
 import requests
+import streamlit as st
 
-API_URL = 'https://career.go.kr'
+API_URL = 'https://www.career.go.kr/cnet/openapi/getOpenApi'
+API_KEY = '35f08f66d7f4a241d74bb5c351211007'
 
 def search_external_uns(keyword):
-    if keyword.strip() == '':
+    if not keyword.strip():
         return []
 
     params = {
-        'q': keyword,
-        'limit': 5
+        'apiKey': API_KEY,
+        'svcType': 'api',
+        'svcCode': 'SCHOOL',
+        'contentType': 'json',
+        'gubun': 'univ_list',
+        'searchSchulNm': keyword.strip(),
+        'thisPage': '1',
+        'perPage': '5'
     }
 
     try:
         response = requests.get(
             API_URL,
             params=params,
-            timeout=5
+            timeout=10
         )
 
         response.raise_for_status()
         data = response.json()
 
-    except requests.RequestException:
-        print('네트워크 오류가 발생했습니다.')
+        # API 원본 응답 확인
+        print(data)
+
+        # 검색 결과 가져오기
+        school_data = data.get('dataSearch', {})
+        docs = school_data.get('content', [])
+
+        if isinstance(docs, dict):
+            docs = [docs]
+
+        results = []
+
+        for item in docs:
+            university = {
+                'region': item.get('region', '지역 없음'),
+                'un': item.get('schoolName', '대학교 정보 없음'),
+                'address': item.get('adres', '주소 없음'),
+                'Ft': item.get('estType', '설립 유형 없음')
+            }
+
+            results.append(university)
+
+        return results
+
+    except requests.RequestException as e:
+        st.error(f'네트워크 오류: {e}')
         return []
 
-    except ValueError:
-        print('응답 데이터를 처리할 수 없습니다.')
+    except (ValueError, AttributeError) as e:
+        st.error(f'응답 데이터 처리 오류: {e}')
         return []
-
-    results = []
-
-    for item in data.get('docs', []):
-        region = item.get('region', '지역 없음')
-        un_list = item.get('un_name', [])
-        address = item.get('address', '주소 없음')
-        Ft = item.get('Ft', '설립 유형 없음')
-
-        if len(un_list) > 0:
-            un = un_list[0]
-        else:
-            un = '대학교 정보 없음'
-
-        university = {
-            'region': region,
-            'un': un,
-            'address': address,
-            'Ft': Ft
-        }
-
-        results.append(university)
-
-    return results

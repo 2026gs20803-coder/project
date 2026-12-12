@@ -104,7 +104,7 @@ def search_uns(keyword):
 
     cursor.execute("""SELECT id, region, un, rating, address, Ft 
     FROM uns 
-    WHERE title LIKE ? 
+    WHERE un LIKE ? 
     ORDER BY id
     """, (f"%{keyword}%",))
 

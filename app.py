@@ -54,21 +54,17 @@ def print_search_results(results):
         return
     st.subheader('\n-------대학교 검색 결과------')
     for index, university in enumerate(results, start=1):
-        st.success(f"{index}. " f"{university['region']} / " f"{university['un']}")
-      #   col_info, col_save = st.columns([4, 1])
-      #   with col_info:
-      #      st.markdown(f"{index}. " f"{book['title']} / " f"{book['author']}")
-      #   with col_save:
-      #      if st.button("내 서재에 저장", key=f"save_{index}", use_container_width=True):
-      #          try:
-      #             add_book(book['title'], book['author'])
-      #             st.toast(f"'{title}'이(가) 내 서재에 저장되었습니다.")
-      #          except Exception as e:
-      #             st.error(f"저장 실패: {e}")
-      #   st.divider()
-              
+        st.success(
+            f"{index}. {university.get('region', '지역 정보 없음')} / "
+            f"{university.get('un', '학교명 없음')}"
+        )
 
-        
+        st.write(
+            f"주소: {university.get('address', '주소 정보 없음')}"
+        )
+
+        st.divider()
+              
 
 
 st.set_page_config(page_title='대학교 기록 관리 시스템', page_icon='📚')
@@ -168,16 +164,28 @@ elif menu== '외부 대학교 검색 및 등록':
        if not keyword.strip():
           st.warning("검색어를 입력해주세요.")
        else:
-          try:
-            results = search_external_uns(keyword.strip())
-            st.session_state["search_results"] = results
-          except Exception as e:
-            st.error(f"검색 중 오류가 발생했습니다. {e}")
-            st.session_state['search_results'] = []
+            try:
+                with st.spinner("대학교 검색 중입니다..."):
+                    results = search_external_uns(keyword.strip())
+
+                st.session_state["search_results"] = results
+
+                st.write("API 검색 결과 확인:")
+                st.write(results)
+
+                if not results:
+                    st.warning("검색 결과가 없습니다.")
+                else:
+                    st.success(f"검색 결과 {len(results)}건을 찾았습니다.")
+
+            except Exception as e:
+                st.error(f"검색 중 오류가 발생했습니다. {e}")
+                st.session_state['search_results'] = []
+
     if "search_results" in st.session_state:
        results = st.session_state["search_results"]
        print_search_results(results)
 
-
-
+       if results:
+            print_search_results(results)
 
