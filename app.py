@@ -170,8 +170,8 @@ elif menu== '외부 대학교 검색 및 등록':
 
                 st.session_state["search_results"] = results
 
-                st.write("API 검색 결과 확인:")
-                st.write(results)
+                #st.write("API 검색 결과 확인:")
+                #st.write(results)
 
                 if not results:
                     st.warning("검색 결과가 없습니다.")
@@ -185,7 +185,4 @@ elif menu== '외부 대학교 검색 및 등록':
     if "search_results" in st.session_state:
        results = st.session_state["search_results"]
        print_search_results(results)
-
-       if results:
-            print_search_results(results)
 
