@@ -42,10 +42,10 @@ def search_external_uns(keyword):
 
 
         # HTTP 상태 코드 확인
-        st.write("HTTP 상태 코드:")
-        st.write(response.status_code)
-        st.write("응답 데이터의 최상위 키:")
-        st.write(list(data.keys()))
+        #st.write("HTTP 상태 코드:")
+        #st.write(response.status_code)
+        #st.write("응답 데이터의 최상위 키:")
+        #st.write(list(data.keys()))
 
         school_data = data.get('dataSearch', {})
 
@@ -68,8 +68,8 @@ def search_external_uns(keyword):
     #    )
 
         # 검색 결과 가져오기
-    #    school_data = data.get('dataSearch', {})
-    #    docs = school_data.get('content', [])
+        school_data = data.get('dataSearch', {})
+        docs = school_data.get('content', [])
 
         if isinstance(docs, dict):
             docs = [docs]
