@@ -30,7 +30,7 @@ def print_uns(rows):
     if rating == 0: rating_text = '평점 없음'
     else: rating_text = f"{rating}점"
 
-    st.write(f'{id}./{un} / {address}/ {region} / {Ft} / {rating_text}')
+    st.write(f'{id}. {un} / {address}/ {region} / {Ft} / {rating_text}')
 
     col1, col2 = st.columns([1, 1])
 
