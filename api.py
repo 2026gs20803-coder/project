@@ -14,11 +14,9 @@ def search_external_uns(keyword):
         'svcCode': 'SCHOOL',
         'contentType': 'json',
         'gubun': 'univ_list',
-        'sch1': '100323',
-        'sch2': '100328',
         'searchSchulNm': keyword.strip(),
         'thisPage': '1',
-        'perPage': '5'
+        'perPage': '10'
     }
 
     try:
@@ -44,7 +42,15 @@ def search_external_uns(keyword):
 
  
         # API 원본 응답 확인
-        print(data)
+        st.write(
+            "전체 검색 결과 수:",
+            data.get('dataSearch', {}).get('totalCount')
+        )
+
+        st.write(
+            "API 결과 메시지:",
+            data.get('result')
+        )
 
         # 검색 결과 가져오기
         school_data = data.get('dataSearch', {})
