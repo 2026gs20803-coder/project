@@ -29,6 +29,10 @@ def search_external_uns(keyword):
         response.raise_for_status()
         data = response.json()
 
+        st.write("API 원본 응답:")
+        st.json(data)
+
+        st.write("HTTP 상태 코드:", response.status_code)
         # API 원본 응답 확인
         print(data)
 
