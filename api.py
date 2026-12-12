@@ -3,7 +3,7 @@ import streamlit as st
 
 API_URL = 'https://www.career.go.kr/cnet/openapi/getOpenApi'
 API_KEY = '35f08f66d7f4a241d74bb5c351211007'
-API_KEY = st.secrets['API_KEY']
+
 def search_external_uns(keyword):
     if not keyword.strip():
         return []
@@ -31,7 +31,7 @@ def search_external_uns(keyword):
 
         # 실제 API 요청 주소 확인
         st.write("API 요청 URL:")
-        st.code(response.url)
+
 
         # HTTP 상태 코드 확인
         st.write("HTTP 상태 코드:")
