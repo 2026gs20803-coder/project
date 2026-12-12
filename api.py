@@ -14,7 +14,9 @@ def search_external_uns(keyword):
         'svcCode': 'SCHOOL',
         'contentType': 'json',
         'gubun': 'univ_list',
-        'searchSchulNm': '가천 대학교',
+        'sch1': '100323',
+        'sch2': '100328',
+        'searchSchulNm': keyword.strip().replace(' ', ''),
         'thisPage': '1',
         'perPage': '10'
     }
@@ -38,9 +40,9 @@ def search_external_uns(keyword):
         st.write(response.status_code)
         st.write("응답 데이터의 최상위 키:")
         st.write(list(data.keys()))
-        
+
         school_data = data.get('dataSearch', {})
-        
+
         st.write("dataSearch 내부 키:")
         st.write(list(school_data.keys()))
         st.write("API 원본 응답:")
@@ -65,6 +67,11 @@ def search_external_uns(keyword):
         if isinstance(docs, dict):
             docs = [docs]
 
+        if docs:
+            st.write("전체 검색 결과 수:", docs[0].get('totalCount'))
+        else:
+            st.write("검색 결과가 없습니다.")
+            
         results = []
 
         for item in docs:
