@@ -45,6 +45,7 @@ def print_uns(rows):
     with col2: # 삭제 버튼
        if st.button('삭제', key=f"del_{id}"):
           delete_university(id)
+          id = id - 1
           st.toast(f"'{un}' 목록에서 제거되었습니다.")
           st.rerun()
 
@@ -108,7 +109,7 @@ elif menu == '내 대학교 평점 입력':
         else:
             rating_text = f"{rating}점"
 
-        st.write(f'{id}. / {un} / {region} / {rating_text}')
+        st.write(f'{id}. {un} / {region} / {rating_text}')
 
         col1, col2 = st.columns([1, 2])
 
