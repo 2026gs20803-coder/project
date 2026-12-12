@@ -14,7 +14,7 @@ def search_external_uns(keyword):
         'svcCode': 'SCHOOL',
         'contentType': 'json',
         'gubun': 'univ_list',
-        'searchSchulNm': keyword.strip(),
+        'searchSchulNm': '가천 대학교',
         'thisPage': '1',
         'perPage': '10'
     }
