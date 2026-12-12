@@ -45,7 +45,6 @@ def print_uns(rows):
     with col2: # 삭제 버튼
        if st.button('삭제', key=f"del_{id}"):
           delete_university(id)
-          id = id - 1
           st.toast(f"'{un}' 목록에서 제거되었습니다.")
           st.rerun()
 
