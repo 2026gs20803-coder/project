@@ -103,7 +103,7 @@ def search_uns(keyword):
     cursor = conn.cursor()
 
     cursor.execute("""SELECT id, region, un, rating, address, Ft 
-    FROM uns 
+    FROM UNS 
     WHERE un LIKE ? 
     ORDER BY id
     """, (f"%{keyword}%",))
