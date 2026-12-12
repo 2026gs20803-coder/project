@@ -14,6 +14,8 @@ def search_external_uns(keyword):
         'svcCode': 'SCHOOL',
         'contentType': 'json',
         'gubun': 'univ_list',
+        'sch1': '100323',
+        'sch2': '100328',
         'searchSchulNm': keyword.strip(),
         'thisPage': '1',
         'perPage': '5'
@@ -32,7 +34,7 @@ def search_external_uns(keyword):
         st.write("API 원본 응답:")
         st.json(data)
 
-        st.write("HTTP 상태 코드:", response.status_code)
+ 
         # API 원본 응답 확인
         print(data)
 
@@ -47,10 +49,10 @@ def search_external_uns(keyword):
 
         for item in docs:
             university = {
-                'region': item.get('region', '지역 없음'),
-                'un': item.get('schoolName', '대학교 정보 없음'),
-                'address': item.get('adres', '주소 없음'),
-                'Ft': item.get('estType', '설립 유형 없음')
+                'region': item.get('region') or '지역 없음',
+                'un': item.get('schoolName') or '대학교 정보 없음',
+                'address': item.get('adres') or '주소 없음',
+                'Ft': item.get('estType') or '설립 유형 없음'
             }
 
             results.append(university)
