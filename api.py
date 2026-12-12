@@ -36,7 +36,13 @@ def search_external_uns(keyword):
         # HTTP 상태 코드 확인
         st.write("HTTP 상태 코드:")
         st.write(response.status_code)
-
+        st.write("응답 데이터의 최상위 키:")
+        st.write(list(data.keys()))
+        
+        school_data = data.get('dataSearch', {})
+        
+        st.write("dataSearch 내부 키:")
+        st.write(list(school_data.keys()))
         st.write("API 원본 응답:")
         st.json(data)
 
