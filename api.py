@@ -2,10 +2,16 @@ import requests
 import streamlit as st
 
 API_URL = 'https://www.career.go.kr/cnet/openapi/getOpenApi'
-API_KEY = '35f08f66d7f4a241d74bb5c351211007'
+
 
 def search_external_uns(keyword):
     if not keyword.strip():
+        return []
+
+    try:
+        API_KEY = st.secrets["API_KEY"]
+    except KeyError:
+        st.error("API_KEY가 Streamlit Cloud Secrets에 등록되지 않았습니다.")
         return []
 
     params = {
