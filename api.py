@@ -49,26 +49,27 @@ def search_external_uns(keyword):
 
         school_data = data.get('dataSearch', {})
 
-        st.write("dataSearch 내부 키:")
-        st.write(list(school_data.keys()))
-        st.write("API 원본 응답:")
-        st.json(data)
+      
+        #st.write("dataSearch 내부 키:")
+        #st.write(list(school_data.keys()))
+        #st.write("API 원본 응답:")
+        #st.json(data)
 
  
         # API 원본 응답 확인
-        st.write(
-            "전체 검색 결과 수:",
-            data.get('dataSearch', {}).get('totalCount')
-        )
+    #    st.write(
+    #        "전체 검색 결과 수:",
+    #        data.get('dataSearch', {}).get('totalCount')
+    #    )
 
-        st.write(
-            "API 결과 메시지:",
-            data.get('result')
-        )
+    #    st.write(
+    #        "API 결과 메시지:",
+    #        data.get('result')
+    #    )
 
         # 검색 결과 가져오기
-        school_data = data.get('dataSearch', {})
-        docs = school_data.get('content', [])
+    #    school_data = data.get('dataSearch', {})
+    #    docs = school_data.get('content', [])
 
         if isinstance(docs, dict):
             docs = [docs]
