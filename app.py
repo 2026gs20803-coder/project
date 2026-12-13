@@ -30,15 +30,20 @@ def print_uns(rows):
     if rating == 0: rating_text = '평점 없음'
     else: rating_text = f"{rating}점"
 
-    with st.container(border=True):
+    with st.container(border=True, gap="medium"):
 
         st.subheader(f'🎓 {id}. {un}')
-        st.write(f'지역: {region}')
-        st.write(f'주소: {address}')
-        st.write(f'유형: {Ft}')
-        st.caption(f'평점: {rating_text}')
+        st.markdown(f'**지역:** {region}')
+        st.markdown(f'**주소:** {address}')
+        st.markdown(f'**유형:** {Ft}')
 
+        if rating == 0:
+         st.info('평점 없음')
+        
+        else:
+         st.success(f'평점: {rating_text}')
 
+        st.divider()
 
         col1, col2 = st.columns([7, 3])
     
