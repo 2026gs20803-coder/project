@@ -32,7 +32,7 @@ def print_uns(rows):
 
     with st.container(border=True):
 
-        st.subheader(f'{id}. {un}')
+        st.subheader(f'🎓 {id}. {un}')
         st.write(f'지역: {region}')
         st.write(f'주소: {address}')
         st.write(f'유형: {Ft}')
