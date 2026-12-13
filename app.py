@@ -30,23 +30,30 @@ def print_uns(rows):
     if rating == 0: rating_text = '평점 없음'
     else: rating_text = f"{rating}점"
 
-    st.write(f'{id}. {un} / {address}/ {region} / {Ft} / {rating_text}')
+    with st.container(border=True):
 
-    col1, col2 = st.columns([1, 1])
+        st.subheader(f'{id}. {un}')
+        st.write(f'지역: {region}')
+        st.write(f'주소: {address}')
+        st.write(f'유형: {Ft}')
+        st.captin(f'평점: {rating_text}')
 
 
-    with col1: # 평점
-       current_rate = rating if 1<=rating<=5 else 1
-       new_rating = st.selectbox('평점', options=[1,2,3,4,5],
-                                 index=current_rate-1,
-                                 key=f'rate_sel_{id}',
-                                 label_visibility='collapsed')
 
-    with col2: # 삭제 버튼
-       if st.button('삭제', key=f"del_{id}"):
-          delete_university(id)
-          st.toast(f"'{un}' 목록에서 제거되었습니다.")
-          st.rerun()
+        col1, col2 = st.columns([7, 3])
+    
+        with col1: # 평점
+            current_rate = rating if 1<=rating<=5 else 1
+            new_rating = st.selectbox('평점', options=[1,2,3,4,5],
+                                        index=current_rate-1,
+                                        key=f'rate_sel_{id}',
+                                        label_visibility='collapsed')
+
+        with col2: # 삭제 버튼
+            if st.button('삭제', key=f"del_{id}"):
+                delete_university(id)
+                st.toast(f"'{un}' 목록에서 제거되었습니다.")
+                st.rerun()
 
 def print_search_results(results):
     if len(results)==0:
