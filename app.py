@@ -36,7 +36,7 @@ def print_uns(rows):
         st.write(f'지역: {region}')
         st.write(f'주소: {address}')
         st.write(f'유형: {Ft}')
-        st.captin(f'평점: {rating_text}')
+        st.caption(f'평점: {rating_text}')
 
 
 
@@ -110,7 +110,7 @@ if menu == '내 대학교 (목록/관리)':
         rows = search_uns(keyword.strip())
     else:
         rows = get_all_uns()
-    print_uns(rows, )
+    print_uns(rows)
 
 
 elif menu == '내 대학교 평점 입력':
