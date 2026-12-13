@@ -62,7 +62,10 @@ def print_search_results(results):
         st.write(
             f"주소: {university.get('address', '주소 정보 없음')}"
         )
-
+        
+        if st.button('내 목록에 등록', key=f'add_{index}'):
+         pass
+      
         st.divider()
               
 
