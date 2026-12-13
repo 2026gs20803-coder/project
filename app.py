@@ -49,30 +49,32 @@ def print_uns(rows):
          st.success(f'평점: {rating_text}')
 
         st.divider()
-    
-        if st.button('삭제', key=f"del_{id}", use_container_width=True):
-            st.session_state['delete_name'] = un
-            st.session_state['delete_id'] = id
+        if st.session_state.get('delete_id') == id:
+            st.warning('정말 이 대학교를 삭제하시겠습니까?')
+            col1, col2 = st.columns(2)
+
+            with col1:
+                if st.button('삭제 확인', key='confirm_delete'):
+                    delete_university(st.session_state['delete_id'])
+                    st.toast(f"'{st.session_state['delete_name']}' 목록에서 제거되었습니다.")
+                    del st.session_state['delete_id']
+                    del st.session_state['delete_name']
+                    st.rerun()
+
+            with col2:
+                if st.button('취소', key='cancel_delete'):
+                    del st.session_state['delete_id']
+                    del st.session_state['delete_name']
+                    st.rerun()
+        
+        if st.session_state.get('delete_id') != id:
+            if st.button('삭제', key=f"del_{id}", use_container_width=True):
+                st.session_state['delete_name'] = un
+                st.session_state['delete_id'] = id
 
     st.write('')
 
-  if 'delete_id' in st.session_state:
-    st.warning('정말 이 대학교를 삭제하시겠습니까?')
-    col1, col2 = st.columns(2)
-
-    with col1:
-        if st.button('삭제 확인', key='confirm_delete'):
-            delete_university(st.session_state['delete_id'])
-            st.toast(f"'{st.session_state['delete_name']}' 목록에서 제거되었습니다.")
-            del st.session_state['delete_id']
-            del st.session_state['delete_name']
-            st.rerun()
-
-    with col2:
-        if st.button('취소', key='cancel_delete'):
-            del st.session_state['delete_id']
-            del st.session_state['delete_name']
-            st.rerun()
+  
 
     
     
