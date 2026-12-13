@@ -10,6 +10,8 @@ from api import search_external_uns
 
 create_table()
 
+
+
 def print_uns(rows):
   if len(rows) == 0:
     st.info('등록된 대학교가 없습니다.')
@@ -18,6 +20,7 @@ def print_uns(rows):
   st.write(f'총 {len(rows)} 곳')
   st.write('---')
 #   st.dataframe(rows)
+  
 
   for row in rows:
     id = row[0]
@@ -27,6 +30,8 @@ def print_uns(rows):
     address = row[4]
     Ft = row[5]
     
+
+
     if rating == 0: rating_text = '평점 없음'
     else: rating_text = f"{rating}점"
 
@@ -44,13 +49,32 @@ def print_uns(rows):
          st.success(f'평점: {rating_text}')
 
         st.divider()
-
+    
         if st.button('삭제', key=f"del_{id}", use_container_width=True):
-            delete_university(id)
-            st.toast(f"'{un}' 목록에서 제거되었습니다.")
-            st.rerun()
+            st.session_state['delete_name'] = un
+            st.session_state['delete_id'] = id
 
     st.write('')
+
+  if 'delete_id' in st.session_state:
+    st.warning('정말 이 대학교를 삭제하시겠습니까?')
+    col1, col2 = st.columns(2)
+
+    with col1:
+        if st.button('삭제 확인', key='confirm_delete'):
+            delete_university(st.session_state['delete_id'])
+            st.toast(f"'{st.session_state['delete_name']}' 목록에서 제거되었습니다.")
+            del st.session_state['delete_id']
+            del st.session_state['delete_name']
+            st.rerun()
+
+    with col2:
+        if st.button('취소', key='cancel_delete'):
+            del st.session_state['delete_id']
+            del st.session_state['delete_name']
+            st.rerun()
+
+    
     
 def print_search_results(results):
     if len(results)==0:
@@ -208,5 +232,4 @@ elif menu== '외부 대학교 검색 및 등록':
     if "search_results" in st.session_state:
        results = st.session_state["search_results"]
        print_search_results(results)
-
 
