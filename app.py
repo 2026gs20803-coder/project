@@ -62,10 +62,25 @@ def print_search_results(results):
         st.write(
             f"주소: {university.get('address', '주소 정보 없음')}"
         )
-        
+
         if st.button('내 목록에 등록', key=f'add_{index}'):
-         pass
-      
+
+            rows = search_uns(university.get('un'))
+
+            if rows:
+                st.warning('이미 등록된 대학교입니다.')
+            else:
+                add_university(
+                    university.get('region'),
+                    university.get('un'),
+                    0,
+                    university.get('address'),
+                    university.get('Ft')
+                )
+
+                st.toast('등록되었습니다')
+                st.rerun()
+
         st.divider()
               
 
@@ -173,8 +188,8 @@ elif menu== '외부 대학교 검색 및 등록':
 
                 st.session_state["search_results"] = results
 
-                #st.write("API 검색 결과 확인:")
-                #st.write(results)
+               # st.write("API 검색 결과 확인:")
+               # st.write(results)
 
                 if not results:
                     st.warning("검색 결과가 없습니다.")
@@ -185,7 +200,9 @@ elif menu== '외부 대학교 검색 및 등록':
                 st.error(f"검색 중 오류가 발생했습니다. {e}")
                 st.session_state['search_results'] = []
 
+        
     if "search_results" in st.session_state:
        results = st.session_state["search_results"]
        print_search_results(results)
+
 
