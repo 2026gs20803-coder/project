@@ -37,7 +37,7 @@ def print_uns(rows):
         st.markdown(f'**주소:** {address}')
         st.markdown(f'**유형:** {Ft}')
 
-        if rating == 0:
+        if rating_text == '평점 없음':
          st.info('평점 없음')
         
         else:
@@ -45,21 +45,13 @@ def print_uns(rows):
 
         st.divider()
 
-        col1, col2 = st.columns([7, 3])
+        if st.button('삭제', key=f"del_{id}", use_container_width=True):
+            delete_university(id)
+            st.toast(f"'{un}' 목록에서 제거되었습니다.")
+            st.rerun()
+
+    st.write('')
     
-        with col1: # 평점
-            current_rate = rating if 1<=rating<=5 else 1
-            new_rating = st.selectbox('평점', options=[1,2,3,4,5],
-                                        index=current_rate-1,
-                                        key=f'rate_sel_{id}',
-                                        label_visibility='collapsed')
-
-        with col2: # 삭제 버튼
-            if st.button('삭제', key=f"del_{id}"):
-                delete_university(id)
-                st.toast(f"'{un}' 목록에서 제거되었습니다.")
-                st.rerun()
-
 def print_search_results(results):
     if len(results)==0:
         st.warning('검색 결과가 없습니다.')
