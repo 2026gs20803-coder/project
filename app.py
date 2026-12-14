@@ -134,7 +134,7 @@ st.html("""
     padding: 1rem;
     border-radius: 12px;
     }
-.st-key-rating_concept {
+[class*="st-key-rating_concept_"] {
     background: #FFFFFF;
     border: 6px double #F1262D;
     box-shadow: inset 0 0 0 3px #FFFFFF,
@@ -142,7 +142,6 @@ st.html("""
     padding: 1.5rem;
     border-radius: 0;
 }
-
 }
 </style>
 """)
@@ -187,8 +186,7 @@ elif menu == '내 대학교 평점 입력':
             rating_text = '평점 없음'
         else:
             rating_text = f"{rating}점"
-        with st.container(key=f"rating_concept{id}"):
-          with st.container(key="rating_concept"):
+        with st.container(key=f"rating_concept{1}"):
                 st.header(f'{id}. {un}')     
                 st.write(f' 지역: {region} / 평가 점수: {rating_text}')
         st.write('---')
