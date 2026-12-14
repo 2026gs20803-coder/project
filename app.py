@@ -123,17 +123,17 @@ st.html("""
     background: linear-gradient(180deg, #F3F9D8 0%, #DDF5D5 50%, #B9EFD6 100%);
     padding: 1rem;
     border-radius: 12px;
+}
 .st-key-my_university_search_panel {
     background: linear-gradient(180deg, #F3F9D8 0%, #DDF5D5 50%, #B9EFD6 100%);
     padding: 1rem;
     border-radius: 12px;
+    }
 .st-key-rating_panel {
     background: linear-gradient(180deg, #F3F9D8 0%, #DDF5D5 50%, #B9EFD6 100%);
     padding: 1rem;
     border-radius: 12px;
-}
-}
-}
+    }
 </style>
 """)
 st.sidebar.title('대학교 기록 관리')
