@@ -187,8 +187,7 @@ elif menu == '내 대학교 평점 입력':
             rating_text = '평점 없음'
         else:
             rating_text = f"{rating}점"
-        with st.container(key=f"rating_concept{1}"):
-            with st.container(key="rating_concept"):
+        with st.container(key=f"rating_concept{id}"):
                 st.header(f'{id}. {un}')     
                 st.write(f' 지역: {region} / 평가 점수: {rating_text}')
         st.write('---')
