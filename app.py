@@ -123,6 +123,16 @@ st.html("""
     background: linear-gradient(180deg, #F3F9D8 0%, #DDF5D5 50%, #B9EFD6 100%);
     padding: 1rem;
     border-radius: 12px;
+.st-key-my_university_search_panel {
+    background: linear-gradient(180deg, #F3F9D8 0%, #DDF5D5 50%, #B9EFD6 100%);
+    padding: 1rem;
+    border-radius: 12px;
+.st-key-rating_panel {
+    background: linear-gradient(180deg, #F3F9D8 0%, #DDF5D5 50%, #B9EFD6 100%);
+    padding: 1rem;
+    border-radius: 12px;
+}
+}
 }
 </style>
 """)
@@ -135,7 +145,7 @@ menu = st.sidebar.radio("메뉴 선택",
 if menu == '내 대학교 (목록/관리)':
     st.header('📖🏫 내 대학교')
     st.write('저장된 대학교를 조회하고 대학교 평점 수정 및 삭제를 관리할 수 있습니다. ')
-
+    
     with st.container(key="my_university_search_panel"):
             keyword = st.text_input(
                 '내 대학교 검색(대학교 이름)',
