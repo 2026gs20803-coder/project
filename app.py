@@ -137,7 +137,7 @@ st.html("""
 .st-key-rating_btn {
     background: linear-gradient(180deg, #F3F9D8 0%, #DDF5D5 50%, #B9EFD6 100%);
     padding: 1rem;
-    border-radius: 9px;
+    border-radius: 12px;
 }
 .st-key-rating_concept {
     background: linear-gradient(180deg, #F3F9D8 0%, #DDF5D5 50%, #B9EFD6 100%);
@@ -188,7 +188,7 @@ elif menu == '내 대학교 평점 입력':
         else:
             rating_text = f"{rating}점"
         with st.container(key="rating_concept"):
-            st.write(f'{id}. {un} / {region} / {rating_text}')
+            st.header(f'{id}. {un} / {region} / {rating_text}')
 
         col1, col2 = st.columns([1, 2])
 
