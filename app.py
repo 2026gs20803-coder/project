@@ -116,7 +116,20 @@ def print_search_results(results):
 
 
 st.set_page_config(page_title='대학교 기록 관리 시스템', page_icon='📚')
-
+st.html("""
+<style>
+.st-key-external_search_panel {
+    background: linear-gradient(
+        180deg,
+        #F3F9D8 0%,
+        #DDF5D5 50%,
+        #B9EFD6 100%
+    );
+    padding: 1rem;
+    border-radius: 12px;
+}
+</style>
+""")
 st.sidebar.title('대학교 기록 관리')
 st.sidebar.write('나만의 대학교 기록을 관리해보세요.')
 
