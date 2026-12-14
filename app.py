@@ -136,7 +136,6 @@ st.html("""
     }
 [class*="st-key-rating_concept_"] {
     border: 6px double #F1262D;
-    margin-bottom: 1rem;
 }
 
 </style>
