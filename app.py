@@ -135,12 +135,7 @@ st.html("""
     border-radius: 12px;
     }
 [class*="st-key-rating_concept_"] {
-    background: #FFFFFF;
     border: 6px double #F1262D;
-    box-shadow: inset 0 0 0 3px #FFFFFF,
-                inset 0 0 0 5px #F1262D;
-    padding: 1.5rem;
-    border-radius: 0;
 }
 
 </style>
