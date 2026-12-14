@@ -195,10 +195,11 @@ elif menu == '내 대학교 평점 입력':
                 )
 
         with col2:
-            if st.button('평점 저장', key=f'rate_btn_{id}'):
-                update_rating(id, new_rating)
-                st.toast(f"'{un}'의 평점이 수정되었습니다.")
-                st.rerun()
+            with st.container(key="rating_panel"):
+                if st.button('평점 저장', key=f'rate_btn_{id}'):
+                    update_rating(id, new_rating)
+                    st.toast(f"'{un}'의 평점이 수정되었습니다.")
+                    st.rerun()
 
 
 elif menu== '직접 대학교 검색 및 저장':
