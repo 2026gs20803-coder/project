@@ -142,7 +142,7 @@ st.html("""
     padding: 1.5rem;
     border-radius: 0;
 }
-}
+
 </style>
 """)
 st.sidebar.title('대학교 기록 관리')
