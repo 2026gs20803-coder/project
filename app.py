@@ -136,8 +136,11 @@ if menu == '내 대학교 (목록/관리)':
     st.header('📖🏫 내 대학교')
     st.write('저장된 대학교를 조회하고 대학교 평점 수정 및 삭제를 관리할 수 있습니다. ')
 
-    keyword = st.text_input('내 대학교 검색(대학교 이름)', placeholder='검색어 입력')
-
+    with st.container(key="my_university_search_panel"):
+            keyword = st.text_input(
+                '내 대학교 검색(대학교 이름)',
+                placeholder='검색어 입력'
+        )
     if keyword.strip():
         rows = search_uns(keyword.strip())
     else:
