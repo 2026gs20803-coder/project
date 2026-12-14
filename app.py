@@ -19,7 +19,6 @@ def print_uns(rows):
 
   st.write(f'총 {len(rows)} 곳')
   st.write('---')
-  st.write(' ')
 #   st.dataframe(rows)
   
 
@@ -137,6 +136,7 @@ st.html("""
     }
 [class*="st-key-rating_concept_"] {
     border: 6px double #F1262D;
+    margin-bottom: 1rem;
 }
 
 </style>
@@ -186,6 +186,7 @@ elif menu == '내 대학교 평점 입력':
             st.header(f'{id}. {un}')     
             st.write(f' 지역: {region} / 평가 점수: {rating_text}')
             st.write('---')
+            st.write('')
         col1, col2 = st.columns([1, 2])
             
 
