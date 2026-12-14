@@ -19,7 +19,7 @@ def print_uns(rows):
 
   st.write(f'총 {len(rows)} 곳')
   st.write('---')
-  st.write('')
+  st.write(' ')
 #   st.dataframe(rows)
   
 
