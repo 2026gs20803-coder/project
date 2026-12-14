@@ -189,16 +189,14 @@ elif menu == '내 대학교 평점 입력':
 
 
         with col1:
-            current_rate = rating if 1 <= rating <= 5 else 1
-            with st.container(key="rating_panel"):
-                
-                new_rating = st.selectbox(
-                    '평점',
-                    options=[1, 2, 3, 4, 5],
-                    index=current_rate - 1,
-                    key=f'rate_sel_{id}',
-                    label_visibility='collapsed'
-                )
+            current_rate = rating if 1 <= rating <= 5 else 1    
+            new_rating = st.selectbox(
+                '평점',
+                options=[1, 2, 3, 4, 5],
+                index=current_rate - 1,
+                key=f'rate_sel_{id}',
+                label_visibility='collapsed'
+            )
 
         with col2:
             if st.button('평점 저장', key=f'rate_btn_{id}'):
