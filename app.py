@@ -205,7 +205,7 @@ elif menu == '내 대학교 평점 입력':
                 st.toast(f"'{un}'의 평점이 수정되었습니다.")
                 st.rerun()
         
-        st.write('')
+        st.header('')
         st.write('')
 
 
