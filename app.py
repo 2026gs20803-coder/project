@@ -184,8 +184,8 @@ elif menu == '내 대학교 평점 입력':
         with st.container(key=f"rating_concept_{id}"):
             st.header(f'{id}. {un}')     
             st.write(f' 지역: {region} / 평가 점수: {rating_text}')
-            st.write('---')
-            st.write('')
+        st.write('---')
+            
         col1, col2 = st.columns([1, 2])
             
 
