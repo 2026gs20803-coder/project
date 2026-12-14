@@ -35,6 +35,7 @@ def print_uns(rows):
     if rating == 0: rating_text = '평점 없음'
     else: rating_text = f"{rating}점"
 
+    
     with st.container(border=True, gap="medium"):
 
         st.subheader(f'🎓 {id}. {un}')
@@ -119,12 +120,7 @@ st.set_page_config(page_title='대학교 기록 관리 시스템', page_icon='�
 st.html("""
 <style>
 .st-key-external_search_panel {
-    background: linear-gradient(
-        180deg,
-        #F3F9D8 0%,
-        #DDF5D5 50%,
-        #B9EFD6 100%
-    );
+    background: linear-gradient(180deg, #F3F9D8 0%, #DDF5D5 50%, #B9EFD6 100%);
     padding: 1rem;
     border-radius: 12px;
 }
@@ -213,35 +209,35 @@ elif menu== '직접 대학교 검색 및 저장':
 elif menu== '외부 대학교 검색 및 등록':
     st.header('🔎 외부 대학교 검색 및 등록')
     st.write('외부 대학교 API를 통해 대학교 정보를 검색하고 서재에 저장할 수 있습니다. ')
-
-    search_col, btn_col = st.columns([4, 1])
-    with search_col:
-       keyword = st.text_input("검색할 대학교 이름", placeholder="예: 서울 대학교", 
-                               label_visibility="collapsed")
-    with btn_col:
-       search_clicked = st.button('대학교 검색', use_container_width=True)
+    with st.container(key="external_search_panel"):
+        search_col, btn_col = st.columns([4, 1])
+        with search_col:
+            keyword = st.text_input("검색할 대학교 이름", placeholder="예: 서울 대학교", 
+                                label_visibility="collapsed")
+        with btn_col:
+            search_clicked = st.button('대학교 검색', use_container_width=True)
 
     if search_clicked:
-       if not keyword.strip():
-          st.warning("검색어를 입력해주세요.")
-       else:
-            try:
-                with st.spinner("대학교 검색 중입니다..."):
-                    results = search_external_uns(keyword.strip())
+        if not keyword.strip():
+            st.warning("검색어를 입력해주세요.")
+        else:
+                try:
+                    with st.spinner("대학교 검색 중입니다..."):
+                        results = search_external_uns(keyword.strip())
 
-                st.session_state["search_results"] = results
+                    st.session_state["search_results"] = results
 
-               # st.write("API 검색 결과 확인:")
-               # st.write(results)
+                # st.write("API 검색 결과 확인:")
+                # st.write(results)
 
-                if not results:
-                    st.warning("검색 결과가 없습니다.")
-                else:
-                    st.success(f"검색 결과 {len(results)}건을 찾았습니다.")
+                    if not results:
+                        st.warning("검색 결과가 없습니다.")
+                    else:
+                        st.success(f"검색 결과 {len(results)}건을 찾았습니다.")
 
-            except Exception as e:
-                st.error(f"검색 중 오류가 발생했습니다. {e}")
-                st.session_state['search_results'] = []
+                except Exception as e:
+                    st.error(f"검색 중 오류가 발생했습니다. {e}")
+                    st.session_state['search_results'] = []
 
         
     if "search_results" in st.session_state:
