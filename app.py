@@ -205,6 +205,9 @@ elif menu == '내 대학교 평점 입력':
                 update_rating(id, new_rating)
                 st.toast(f"'{un}'의 평점이 수정되었습니다.")
                 st.rerun()
+        
+        st.write('')
+        st.write('')
 
 
 elif menu== '직접 대학교 검색 및 저장':
