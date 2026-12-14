@@ -182,6 +182,7 @@ elif menu == '내 대학교 평점 입력':
 
         col1, col2 = st.columns([1, 2])
 
+    with st.container(key="rating_panel"):
         with col1:
             current_rate = rating if 1 <= rating <= 5 else 1
 
