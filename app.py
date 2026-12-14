@@ -134,6 +134,16 @@ st.html("""
     padding: 1rem;
     border-radius: 12px;
     }
+.st-key-rating_btn {
+    background: linear-gradient(180deg, #F3F9D8 0%, #DDF5D5 50%, #B9EFD6 100%);
+    padding: 1rem;
+    border-radius: 12px;
+}
+.st-key-rating_concept {
+    background: linear-gradient(180deg, #F3F9D8 0%, #DDF5D5 50%, #B9EFD6 100%);
+    padding: 1rem;
+    border-radius: 12px;
+}
 </style>
 """)
 st.sidebar.title('대학교 기록 관리')
@@ -177,8 +187,8 @@ elif menu == '내 대학교 평점 입력':
             rating_text = '평점 없음'
         else:
             rating_text = f"{rating}점"
-
-        st.write(f'{id}. {un} / {region} / {rating_text}')
+        with st.container(key="rating_concept"):
+            st.write(f'{id}. {un} / {region} / {rating_text}')
 
         col1, col2 = st.columns([1, 2])
 
@@ -186,6 +196,7 @@ elif menu == '내 대학교 평점 입력':
         with col1:
             current_rate = rating if 1 <= rating <= 5 else 1
             with st.container(key="rating_panel"):
+                
                 new_rating = st.selectbox(
                     '평점',
                     options=[1, 2, 3, 4, 5],
