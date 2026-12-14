@@ -134,11 +134,6 @@ st.html("""
     padding: 1rem;
     border-radius: 12px;
     }
-.st-key-rating_btn {
-    background: linear-gradient(180deg, #F3F9D8 0%, #DDF5D5 50%, #B9EFD6 100%);
-    padding: 1rem;
-    border-radius: 12px;
-}
 .st-key-rating_concept {
     background: linear-gradient(180deg, #F3F9D8 0%, #DDF5D5 50%, #B9EFD6 100%);
     padding: 1rem;
@@ -206,11 +201,10 @@ elif menu == '내 대학교 평점 입력':
                 )
 
         with col2:
-            with st.container(key="rating_btn"):
-                if st.button('평점 저장', key=f'rate_btn_{id}'):
-                    update_rating(id, new_rating)
-                    st.toast(f"'{un}'의 평점이 수정되었습니다.")
-                    st.rerun()
+            if st.button('평점 저장', key=f'rate_btn_{id}'):
+                update_rating(id, new_rating)
+                st.toast(f"'{un}'의 평점이 수정되었습니다.")
+                st.rerun()
 
 
 elif menu== '직접 대학교 검색 및 저장':
