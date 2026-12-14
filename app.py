@@ -137,7 +137,7 @@ st.html("""
 .st-key-rating_btn {
     background: linear-gradient(180deg, #F3F9D8 0%, #DDF5D5 50%, #B9EFD6 100%);
     padding: 1rem;
-    border-radius: 11px;
+    border-radius: 9px;
 }
 .st-key-rating_concept {
     background: linear-gradient(180deg, #F3F9D8 0%, #DDF5D5 50%, #B9EFD6 100%);
